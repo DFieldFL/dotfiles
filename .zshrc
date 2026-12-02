@@ -11,12 +11,12 @@ if [[ $(uname) == "Darwin" ]]; then
         source /opt/homebrew/opt/zinit/zinit.zsh
     fi
 elif [[ $(uname) == "Linux" ]]; then
-    if [[ $(uname -m) == "x86_64" && -f /opt/homebrew/bin/brew ]]; then
-       # echo "sourcing brew for linux"
-       eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-       source /home/linuxbrew/.linuxbrew/opt/zinit/zinit.zsh
+    if [[ $(uname -m) == "x86_64" && -f /home/linuxbrew/.linuxbrew/bin/brew ]]; then
+        # echo "sourcing brew for linux"
+        eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+        source /home/linuxbrew/.linuxbrew/opt/zinit/zinit.zsh
     elif [[ $(uname -m) == "arm64" ]]; then
-       echo "TODO sourcing nix for linux"
+        echo "TODO sourcing nix for linux"
     fi
 fi
 
