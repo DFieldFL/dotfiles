@@ -17,11 +17,17 @@ if [ -f ~/.gitconfig ]; then
     echo "Backing up ~/.gitconfig to ~/.gitconfig.bak"
     cp ~/.gitconfig ~/.gitconfig.bak
 fi
+if [ -f ~/.claude/settings.json ]; then
+    echo "Backing up ~/.claude/settings.json to ~/.claude/settings.json.bak"
+    cp ~/.claude/settings.json ~/.claude/settings.json.bak
+fi
 
 cp -rf "$SCRIPT_DIR/.config" ~/
 cp -f "$SCRIPT_DIR/.zshrc" ~/.zshrc
 cp -f "$SCRIPT_DIR/.gitconfig" ~/.gitconfig
 cp -f "$SCRIPT_DIR/.tigrc" ~/.tigrc
+mkdir -p ~/.claude
+cp -f "$SCRIPT_DIR/.claude/settings.json" ~/.claude/settings.json
 
 # Determine Package Manager based on OS and Processor arch
 if [[ "$(uname)" == "Linux" ]]; then
