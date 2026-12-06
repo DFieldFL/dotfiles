@@ -1,5 +1,8 @@
 #!/bin/bash
 
+# Stop on the first failure so a broken step is visible instead of silently cascading
+set -eo pipefail
+
 PACKAGE_MANAGER="NONE"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
 PROCESSOR_ARCH="$(uname -m)"
@@ -66,7 +69,11 @@ if [[ $PACKAGE_MANAGER == "NIX_LINUX" ]]; then
     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 fi
 
-pipx install argcomplete
+if command -v pipx &>/dev/null; then
+    pipx install argcomplete
+else
+    echo "WARN: pipx not found, skipping argcomplete install" >&2
+fi
 
 echo "Defaulting shell to zshell"
 echo $(which zsh)
