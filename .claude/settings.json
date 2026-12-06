@@ -1,8 +1,4 @@
 {
   "tui": "fullscreen",
-  "attribution": {
-    "commit": "",
-    "pr": "",
-    "sessionUrl": false
-  }
+  "attribution": false
 }
