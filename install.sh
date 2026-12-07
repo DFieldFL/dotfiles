@@ -76,8 +76,14 @@ else
 fi
 
 echo "Defaulting shell to zshell"
-echo $(which zsh)
-sudo chsh -s $(which zsh) $(whoami)
+ZSH_PATH="$(which zsh)"
+echo "$ZSH_PATH"
+# chsh only accepts shells listed in /etc/shells; brew's zsh isn't there by default
+if ! grep -qxF "$ZSH_PATH" /etc/shells; then
+    echo "Adding $ZSH_PATH to /etc/shells"
+    echo "$ZSH_PATH" | sudo tee -a /etc/shells >/dev/null
+fi
+sudo chsh -s "$ZSH_PATH" "$(whoami)"
 
 echo "To complete installation by restarting the terminal with zshell..."
 echo "Edit .gitconfig to include your email"
