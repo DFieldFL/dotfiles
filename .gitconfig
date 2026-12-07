@@ -13,6 +13,7 @@
 	st = status -sb
 	cm = commit
 	co = checkout
+	sw = switch
 	tags = tag -l
 	branches = branch -a
 	remotes = remote -v
@@ -35,9 +36,12 @@
 	rumstr = rebase upstream/master
 	rud = rebase upstream/develop
 	cod = checkout develop
+	rom = rebase origin/main
 	romstr = rebase origin/master
 	com = checkout main
 	comstr = checkout master
+	swm = switch main
+	swmstr = switch master
 	rbi2 = rebase -i HEAD~2
 [delta]
 	plus-style = "syntax #012800"
